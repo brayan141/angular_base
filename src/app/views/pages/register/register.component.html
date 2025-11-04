@@ -4,33 +4,47 @@
       <c-col lg="7" md="9" xl="6">
         <c-card class="mx-4">
           <c-card-body class="p-4">
-            <form cForm>
+            <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" cForm>
               <h1>Register</h1>
               <p class="text-body-secondary">Create your account</p>
+              <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+              <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
               <c-input-group class="mb-3">
                 <span cInputGroupText>
                   <svg cIcon name="cilUser"></svg>
                 </span>
-                <input autoComplete="name" cFormControl placeholder="Username" />
+                <input formControlName="username" autoComplete="name" cFormControl placeholder="Username" />
               </c-input-group>
+              <div *ngIf="registerForm.get('username')?.invalid && registerForm.get('username')?.touched" class="text-danger mb-2">
+                Username is required.
+              </div>
               <c-input-group class="mb-3">
                 <span cInputGroupText>&#64;</span>
-                <input autoComplete="email" cFormControl placeholder="Email" />
+                <input formControlName="email" autoComplete="email" cFormControl placeholder="Email" />
               </c-input-group>
+              <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched" class="text-danger mb-2">
+                Please enter a valid email.
+              </div>
               <c-input-group class="mb-3">
                 <span cInputGroupText>
                   <svg cIcon name="cilLockLocked"></svg>
                 </span>
-                <input autoComplete="new-password" cFormControl placeholder="Password" type="password" />
+                <input formControlName="password" autoComplete="new-password" cFormControl placeholder="Password" type="password" />
               </c-input-group>
+              <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched" class="text-danger mb-2">
+                Password must be at least 6 characters.
+              </div>
               <c-input-group class="mb-4">
                 <span cInputGroupText>
                   <svg cIcon name="cilLockLocked"></svg>
                 </span>
-                <input autoComplete="new-password" cFormControl placeholder="Repeat password" type="password" />
+                <input formControlName="repeatPassword" autoComplete="new-password" cFormControl placeholder="Repeat password" type="password" />
               </c-input-group>
+              <div *ngIf="registerForm.hasError('passwordMismatch') && registerForm.get('repeatPassword')?.touched" class="text-danger mb-2">
+                Passwords do not match.
+              </div>
               <div class="d-grid">
-                <button cButton color="success">Create Account</button>
+                <button cButton color="success" type="submit" [disabled]="registerForm.invalid">Create Account</button>
               </div>
             </form>
           </c-card-body>

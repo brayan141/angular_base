@@ -5,14 +5,15 @@
         <c-card-group>
           <c-card class="p-4">
             <c-card-body>
-              <form cForm>
+              <form cForm (ngSubmit)="onLogin()">
                 <h1>Login</h1>
                 <p class="text-body-secondary">Sign In to your account</p>
+                <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
                 <c-input-group class="mb-3">
                   <span cInputGroupText>
                     <svg cIcon name="cilUser"></svg>
                   </span>
-                  <input autoComplete="username" cFormControl placeholder="Username" />
+                  <input autoComplete="username" cFormControl placeholder="Username" [(ngModel)]="username" name="username" required />
                 </c-input-group>
                 <c-input-group class="mb-4">
                   <span cInputGroupText>
@@ -23,11 +24,14 @@
                     cFormControl
                     placeholder="Password"
                     type="password"
+                    [(ngModel)]="password"
+                    name="password"
+                    required
                   />
                 </c-input-group>
                 <c-row>
                   <c-col xs="6">
-                    <button cButton class="px-4" color="primary">
+                    <button cButton class="px-4" color="primary" type="submit">
                       Login
                     </button>
                   </c-col>
