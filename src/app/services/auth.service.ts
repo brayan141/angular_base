@@ -21,7 +21,7 @@ export class AuthService {
 
   logout(): void {
     localStorage.removeItem('isLoggedIn');
-    this.router.navigate(['/login']);
+    this.router.navigate(['/']);
   }
 
   isLoggedIn(): boolean {

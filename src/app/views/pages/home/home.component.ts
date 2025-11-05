@@ -47,22 +47,21 @@ export class HomeComponent implements AfterViewInit {
   }
 
   private updateActiveSection(): void {
-    const shadowRoot = this.elementRef.nativeElement.shadowRoot as ShadowRoot;
-    const sections = shadowRoot.querySelectorAll('.scroll-menu') as NodeListOf<HTMLElement>;
+    const sections = document.querySelectorAll('.scroll-menu') as NodeListOf<HTMLElement>;
     const scrollPos = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
     const scrollOffset = scrollPos + 73;
 
     sections.forEach((section: HTMLElement) => {
       const val = section.getAttribute('href');
       if (!val) return;
-      const refElement = shadowRoot.querySelector(val) as HTMLElement | null;
+      const refElement = document.querySelector(val) as HTMLElement | null;
       if (!refElement) return;
 
       if (
         refElement.offsetTop <= scrollOffset &&
         refElement.offsetTop + refElement.offsetHeight > scrollOffset
       ) {
-        shadowRoot.querySelectorAll('.scroll-menu').forEach((el) => {
+        document.querySelectorAll('.scroll-menu').forEach((el) => {
   (el as HTMLElement).classList.remove('text-primary');
 });
         section.classList.add('text-primary');
@@ -73,10 +72,9 @@ export class HomeComponent implements AfterViewInit {
   }
 
   scrollToSection(targetId: string): void {
-    const shadowRoot = this.elementRef.nativeElement.shadowRoot as ShadowRoot;
-    const element = shadowRoot.querySelector(targetId) as HTMLElement | null;
+    const element = document.querySelector(targetId) as HTMLElement | null;
     if (element) {
-      const headerOffset = 68;
+      const headerOffset = 130;
       const elementPosition = element.getBoundingClientRect().top + window.scrollY;
       const offsetPosition = elementPosition - headerOffset;
 
@@ -93,5 +91,12 @@ export class HomeComponent implements AfterViewInit {
     this.isDarkMode = !this.isDarkMode;
     document.documentElement.classList.toggle('dark', this.isDarkMode);
     localStorage.setItem('theme', this.isDarkMode ? 'dark' : 'light');
+  }
+
+  scrollToTop(): void {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
   }
 }
